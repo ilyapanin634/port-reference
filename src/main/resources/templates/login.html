@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Вход')}"></head>
+<body>
+<header th:replace="~{layout :: nav}"></header>
+<main><div th:replace="~{layout :: feedback}"></div>
+<section class="auth panel">
+<h1>Вход в систему порта</h1>
+<p class="feedback error" role="alert" th:if="${param.error}">Проверьте логин и пароль.</p>
+<p class="feedback" role="status" th:if="${param.registered}">Регистрация завершена. Войдите в систему.</p>
+<p class="feedback" role="status" th:if="${param.roleChanged}">Роль изменилась. Войдите снова.</p>
+<p class="feedback" role="status" th:if="${param.logout}">Вы вышли из системы.</p>
+<form method="post" th:action="@{/login}"><label>Логин<input name="username" required autocomplete="username"></label><label>Пароль<input name="password" type="password" required autocomplete="current-password"></label><button>Войти</button></form>
+<a th:href="@{/register}" >Зарегистрироваться</a>
+</section>
+</main></body></html>

@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Ошибка')}"></head>
+<body>
+<header th:replace="~{layout :: nav}"></header>
+<main><div th:replace="~{layout :: feedback}"></div>
+<h1 th:switch="${status}">
+<span th:case="403">Недостаточно прав</span><span th:case="404">Страница или запись не найдена</span>
+<span th:case="400">Проверьте параметры запроса</span><span th:case="*">Не удалось выполнить запрос</span></h1>
+<a th:href="@{/}" >Вернуться в систему</a>
+</main></body></html>

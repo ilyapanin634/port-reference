@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Пользователи')}"></head>
+<body>
+<header th:replace="~{layout :: nav}"></header>
+<main><div th:replace="~{layout :: feedback}"></div>
+<h1>Управление ролями</h1><div class="panel table-wrap"><table>
+<thead><tr><th>Логин</th><th>Роль</th></tr></thead>
+<tbody><tr th:each="u : ${users}"><td th:text="${u.username}"></td><td>
+<span th:if="${u.username == currentUser}">Администратор (вы)</span>
+<form class="row-actions" method="post" th:action="@{/admin/users}" th:if="${u.username != currentUser}">
+<input type="hidden" name="id" th:value="${u.id}">
+<select name="role" th:attr="aria-label=${'Роль пользователя ' + u.username}">
+<option value="READER" th:selected="${u.role == 'READER'}">Пользователь</option><option value="DISPATCHER" th:selected="${u.role == 'DISPATCHER'}">Диспетчер</option><option value="ADMIN" th:selected="${u.role == 'ADMIN'}">Администратор</option>
+</select><button>Сохранить</button></form></td></tr></tbody></table></div>
+</main></body></html>

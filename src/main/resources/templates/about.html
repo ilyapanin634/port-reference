@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Об авторе')}"></head>
+<body>
+<header th:replace="~{layout :: nav}"></header>
+<main><div th:replace="~{layout :: feedback}"></div>
+<h1>Об авторе</h1><dl class="panel details">
+<dt>Автор</dt><dd th:text="${author}"></dd><dt>Группа и учебное заведение</dt><dd th:text="${group}"></dd><dt>Контакты</dt><dd th:text="${contact}"></dd><dt>Опыт работы с технологиями</dt><dd th:text="${experience}"></dd><dt>Начало работ</dt><dd th:text="${started}"></dd><dt>Завершение работ</dt><dd th:text="${finished}"></dd></dl>
+</main></body></html>

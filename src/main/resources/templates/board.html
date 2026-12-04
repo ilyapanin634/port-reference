@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Табло судозаходов')}"></head>
+<body>
+<header th:replace="~{layout :: nav}"></header>
+<main><div th:replace="~{layout :: feedback}"></div>
+<div class="heading"><h1>Табло судозаходов</h1><a th:href="@{/dispatch/call}" class="button" th:if="${operator}">Добавить судозаход</a></div>
+<form class="panel filters" method="get" th:action="@{/}">
+<label>Судно<input name="q" type="search" placeholder="Название или код" th:value="${filters['q']}"></label>
+<label>Прибытие с<input name="from" type="date" th:value="${filters['from']}"></label><label>Прибытие по<input name="to" type="date" th:value="${filters['to']}"></label>
+<label>Причал<select name="berth"><option value="">Все</option><option th:each="b : ${berths}" th:value="${b.id}" th:text="${b.name}" th:selected="${filters['berth'] == b.id.toString()}"></option></select></label>
+<label>Статус<select name="status"><option value="">Все</option><option value="EXPECTED" th:selected="${filters['status'] == 'EXPECTED'}">Ожидается</option><option value="ARRIVED" th:selected="${filters['status'] == 'ARRIVED'}">Прибыло</option><option value="MOORED" th:selected="${filters['status'] == 'MOORED'}">У причала</option><option value="DEPARTED" th:selected="${filters['status'] == 'DEPARTED'}">Ушло</option></select></label>
+<label>Сортировка<select name="sort"><option value="arrival" th:selected="${filters['sort'] == 'arrival'}">Сначала ранние прибытия</option><option value="latest" th:selected="${filters['sort'] == 'latest'}">Сначала поздние прибытия</option><option value="departure" th:selected="${filters['sort'] == 'departure'}">По времени отхода</option><option value="vessel" th:selected="${filters['sort'] == 'vessel'}">По названию судна</option></select></label>
+<div class="row-actions"><button>Применить</button><a th:href="@{/}" >Сбросить</a></div>
+</form>
+<div th:replace="~{table :: calls}"></div>
+</main></body></html>

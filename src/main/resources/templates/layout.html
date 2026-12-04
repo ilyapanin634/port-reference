@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title + ' | Морской порт'}">Морской порт</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<header th:fragment="nav">
+    <div class="nav">
+        <a class="brand" th:href="@{/}">Морской порт</a>
+        <nav th:if="${signedIn}" aria-label="Главное меню">
+            <a th:href="@{/}" >Табло</a>
+            <a th:href="@{/vessels}" >Суда</a>
+            <a th:href="@{/berths}" >Причалы</a>
+            <a th:href="@{/statistics}" >Статистика</a>
+            <a th:href="@{/about}" >Об авторе</a>
+            <a th:href="@{/admin/users}" th:if="${administrator}">Пользователи</a>
+        </nav>
+        <form th:if="${signedIn}" method="post" th:action="@{/logout}"><button class="outline">Выйти</button></form>
+    </div>
+</header>
+<div th:fragment="feedback">
+    <p class="feedback" role="status" th:if="${notice}" th:text="${notice}"></p>
+    <p class="feedback error" role="alert" th:if="${message}" th:text="${message}"></p>
+</div>
+</body></html>

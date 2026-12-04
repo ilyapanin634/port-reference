@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Карточка судна')}"></head>
+<body>
+<header th:replace="~{layout :: nav}"></header>
+<main><div th:replace="~{layout :: feedback}"></div>
+<h1 th:text="${vessel.name}"></h1>
+<dl class="panel details"><dt>Код</dt><dd th:text="${vessel.code}"></dd><dt>Тип</dt><dd th:text="${vessel.kind}"></dd><dt>Флаг</dt><dd th:text="${vessel.flag}"></dd></dl>
+<h2>История судозаходов</h2><div th:replace="~{table :: calls}"></div>
+</main></body></html>

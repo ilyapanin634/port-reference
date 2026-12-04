@@ -1,0 +1,13 @@
+<div class="panel table-wrap" xmlns:th="http://www.thymeleaf.org" th:fragment="calls">
+<table><thead><tr><th>Судно</th><th>Причал</th><th>Плановое прибытие</th><th>Плановый отход</th><th>Статус</th><th th:if="${operator}">Действия</th></tr></thead>
+<tbody><tr th:each="c : ${calls}">
+<td><a th:href="@{/vessels/{id}(id=${c.vessel.id})}" th:text="${c.vessel.name}"></a></td>
+<td th:text="${c.berth.name}"></td>
+<td th:text="${#temporals.format(c.plannedArrival, 'dd.MM.yyyy HH:mm')}"></td>
+<td th:text="${#temporals.format(c.plannedDeparture, 'dd.MM.yyyy HH:mm')}"></td>
+<td><span class="status" th:classappend="${c.status}" th:text="${c.statusLabel}"></span></td>
+<td th:if="${operator}"><div class="row-actions">
+<a th:href="@{/dispatch/call(id=${c.id})}" >Изменить</a>
+<form method="post" th:action="@{/dispatch/call/delete}"><input type="hidden" name="id" th:value="${c.id}"><button class="danger">Удалить</button></form></div></td>
+</tr></tbody></table>
+<p class="empty" th:if="${#lists.isEmpty(calls)}">Судозаходы не найдены.</p></div>

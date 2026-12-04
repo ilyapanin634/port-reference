@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Ошибка ввода')}"></head>
+<body>
+<header th:replace="~{layout :: nav}"></header>
+<main><div th:replace="~{layout :: feedback}"></div>
+<h1>Проверьте введённые данные</h1><a th:href="@{/}" >Вернуться на табло</a>
+</main></body></html>

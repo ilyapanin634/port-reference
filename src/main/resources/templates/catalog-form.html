@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Справочник')}"></head>
+<body>
+<header th:replace="~{layout :: nav}"></header>
+<main><div th:replace="~{layout :: feedback}"></div>
+<section th:with="vessel=${directory == 'vessel'}">
+<h1 th:text="${vessel ? 'Карточка судна' : 'Карточка причала'}"></h1>
+<form class="panel editor" method="post" th:action="@{/dispatch/{directory}(directory=${directory})}">
+<input type="hidden" name="id" th:value="${id}">
+<label><span th:text="${vessel ? 'Название' : 'Номер'}"></span><input name="name" required th:value="${fields[0]}"></label>
+<label><span th:text="${vessel ? 'Код судна' : 'Терминал'}"></span><input name="second" required th:value="${fields[1]}"></label>
+<label><span th:text="${vessel ? 'Тип судна' : 'Назначение'}"></span><input name="third" required th:value="${fields[2]}"></label>
+<label th:if="${vessel}">Флаг<input name="fourth" required th:value="${fields[3]}"></label>
+<div class="row-actions"><button>Сохранить</button><a th:href="@{/{directory}(directory=${directory + 's'})}">Отмена</a></div>
+</form></section>
+</main></body></html>

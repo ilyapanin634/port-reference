@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Судозаход')}"></head>
+<body>
+<header th:replace="~{layout :: nav}"></header>
+<main><div th:replace="~{layout :: feedback}"></div>
+<h1 th:text="${call.id == null ? 'Новый судозаход' : 'Редактирование судозахода'}"></h1>
+<form class="panel editor" method="post" th:action="@{/dispatch/call}">
+<input type="hidden" name="id" th:value="${call.id}">
+<label>Судно<select name="vesselId" required><option value="">Выберите судно</option>
+<option th:each="v : ${vessels}" th:value="${v.id}" th:text="${v.name + ' · ' + v.code}" th:selected="${call.vessel != null and call.vessel.id == v.id}"></option></select></label>
+<label>Причал<select name="berthId" required><option value="">Выберите причал</option>
+<option th:each="b : ${berths}" th:value="${b.id}" th:text="${b.name}" th:selected="${call.berth != null and call.berth.id == b.id}"></option></select></label>
+<label>Плановое прибытие<input name="plannedArrival" type="datetime-local" required th:value="${call.plannedArrival == null ? '' : (call.plannedArrival.toString())}"></label>
+<label>Плановый отход<input name="plannedDeparture" type="datetime-local" required th:value="${call.plannedDeparture == null ? '' : (call.plannedDeparture.toString())}"></label>
+<label>Фактическое прибытие<input name="arrivedAt" type="datetime-local"  th:value="${call.arrivedAt == null ? '' : (call.arrivedAt.toString())}"></label>
+<label>Швартовка<input name="mooredAt" type="datetime-local"  th:value="${call.mooredAt == null ? '' : (call.mooredAt.toString())}"></label>
+<label>Фактический отход<input name="departedAt" type="datetime-local"  th:value="${call.departedAt == null ? '' : (call.departedAt.toString())}"></label>
+<div class="row-actions"><button>Сохранить</button><a th:href="@{/}" >Отмена</a></div></form>
+</main></body></html>

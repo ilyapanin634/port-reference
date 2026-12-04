@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Причалы')}"></head>
+<body>
+<header th:replace="~{layout :: nav}"></header>
+<main><div th:replace="~{layout :: feedback}"></div>
+<div class="heading"><h1>Причалы</h1><a th:href="@{/dispatch/berth}" class="button" th:if="${operator}">Добавить</a></div>
+<div class="panel table-wrap"><table><thead><tr><th>Номер</th><th>Терминал</th><th>Назначение</th><th th:if="${operator}">Действия</th></tr></thead>
+<tbody><tr th:each="r : ${berths}"><td th:text="${r.name}"></td><td th:text="${r.terminal}"></td><td th:text="${r.purpose}"></td>
+<td th:if="${operator}"><div class="row-actions"><a th:href="@{/dispatch/berth(id=${r.id})}" >Изменить</a><form method="post" th:action="@{/dispatch/berth/delete}"><input type="hidden" name="id" th:value="${r.id}"><button class="danger">Удалить</button></form></div></td></tr></tbody></table>
+<p class="empty" th:if="${#lists.isEmpty(berths)}">В справочнике пока нет записей.</p></div>
+</main></body></html>

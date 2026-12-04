@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Статистика')}"></head>
+<body>
+<header th:replace="~{layout :: nav}"></header>
+<main><div th:replace="~{layout :: feedback}"></div>
+<h1>Статистика порта</h1>
+<form class="panel filters" method="get" th:action="@{/statistics}">
+<label>Прибытие с<input name="from" type="date" th:value="${filters['from']}"></label><label>Прибытие по<input name="to" type="date" th:value="${filters['to']}"></label>
+<div class="row-actions"><button>Применить</button><a th:href="@{/statistics}" >Сбросить</a></div></form>
+<dl class="metrics">
+<div class="panel"><dt>Пользователи всего</dt><dd th:text="${totalUsers}"></dd></div><div class="panel"><dt>Судозаходы за период</dt><dd th:text="${totalCalls}"></dd></div><div class="panel"><dt>Среднее ожидание причала</dt><dd th:text="${averageWait}"></dd></div>
+</dl>
+</main></body></html>

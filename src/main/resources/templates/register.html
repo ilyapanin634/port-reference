@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Регистрация')}"></head>
+<body>
+<header th:replace="~{layout :: nav}"></header>
+<main><div th:replace="~{layout :: feedback}"></div>
+<section class="auth panel">
+<h1>Регистрация</h1>
+<form method="post" th:action="@{/register}"><label>Логин<input name="username" required autocomplete="username" minlength="3" maxlength="40" th:value="${username}"></label><label>Пароль<input name="password" type="password" required minlength="8" autocomplete="new-password"></label><button>Создать учётную запись</button></form>
+<a th:href="@{/login}" >Вернуться ко входу</a>
+</section>
+</main></body></html>
