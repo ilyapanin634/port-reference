@@ -1,12 +1,13 @@
+<!-- Объявляет HTML5 для стандартного режима отображения браузером. -->
 <!doctype html>
-<html lang="ru" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{layout :: head('Причалы')}"></head>
-<body>
-<header th:replace="~{layout :: nav}"></header>
-<main><div th:replace="~{layout :: feedback}"></div>
-<div class="heading"><h1>Причалы</h1><a th:href="@{/dispatch/berth}" class="button" th:if="${operator}">Добавить</a></div>
-<div class="panel table-wrap"><table><thead><tr><th>Номер</th><th>Терминал</th><th>Назначение</th><th th:if="${operator}">Действия</th></tr></thead>
-<tbody><tr th:each="r : ${berths}"><td th:text="${r.name}"></td><td th:text="${r.terminal}"></td><td th:text="${r.purpose}"></td>
-<td th:if="${operator}"><div class="row-actions"><a th:href="@{/dispatch/berth(id=${r.id})}" >Изменить</a><form method="post" th:action="@{/dispatch/berth/delete}"><input type="hidden" name="id" th:value="${r.id}"><button class="danger">Удалить</button></form></div></td></tr></tbody></table>
-<p class="empty" th:if="${#lists.isEmpty(berths)}">В справочнике пока нет записей.</p></div>
-</main></body></html>
+<!--/* Задаёт корневой элемент документа (lang=ru). */--><html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<!--/* Задаёт метаданные страницы (вставляет фрагмент вместо элемента ~{layout :: head('Причалы')}). */--><head th:replace="~{layout :: head('Причалы')}"></head>
+<!--/* Задаёт содержимое страницы. */--><body>
+<!--/* Задаёт верхнюю панель (вставляет фрагмент вместо элемента ~{layout :: nav}). */--><header th:replace="~{layout :: nav}"></header>
+<!--/* Задаёт основную область страницы; контейнер (вставляет фрагмент вместо элемента ~{layout :: feedback}). */--><main><div th:replace="~{layout :: feedback}"></div>
+<!--/* Задаёт контейнер (class=heading); главный заголовок (текст «Причалы»); ссылку (строит адрес ссылки @{/dispatch/berth}, class=button, показывает элемент при условии ${operator}, текст «Добавить»). */--><div class="heading"><h1>Причалы</h1><a th:href="@{/dispatch/berth}" class="button" th:if="${operator}">Добавить</a></div>
+<!--/* Задаёт контейнер (class=panel table-wrap); таблицу; шапку таблицы; строку таблицы; заголовок столбца (текст «Номер»); заголовок столбца (текст «Терминал»); заголовок столбца (текст «Назначение»); заголовок столбца (показывает элемент при условии ${operator}, текст «Действия»). */--><div class="panel table-wrap"><table><thead><tr><th>Номер</th><th>Терминал</th><th>Назначение</th><th th:if="${operator}">Действия</th></tr></thead>
+<!--/* Задаёт тело таблицы; строку таблицы (повторяет элемент для коллекции r : ${berths}); ячейку таблицы (подставляет текст ${r.name}); ячейку таблицы (подставляет текст ${r.terminal}); ячейку таблицы (подставляет текст ${r.purpose}). */--><tbody><tr th:each="r : ${berths}"><td th:text="${r.name}"></td><td th:text="${r.terminal}"></td><td th:text="${r.purpose}"></td>
+<!--/* Задаёт ячейку таблицы (показывает элемент при условии ${operator}); контейнер (class=row-actions); ссылку (строит адрес ссылки @{/dispatch/berth(id=${r.id})}, текст «Изменить»); форму (method=post, строит адрес отправки формы @{/dispatch/berth/delete}); поле ввода (type=hidden, name=id, подставляет значение поля ${r.id}); кнопку (class=danger, текст «Удалить»). */--><td th:if="${operator}"><div class="row-actions"><a th:href="@{/dispatch/berth(id=${r.id})}" >Изменить</a><form method="post" th:action="@{/dispatch/berth/delete}"><input type="hidden" name="id" th:value="${r.id}"><button class="danger">Удалить</button></form></div></td></tr></tbody></table>
+<!--/* Задаёт абзац (class=empty, показывает элемент при условии ${#lists.isEmpty(berths)}, текст «В справочнике пока нет записей.»). */--><p class="empty" th:if="${#lists.isEmpty(berths)}">В справочнике пока нет записей.</p></div>
+<!--/* Закрывает основную область страницы и содержимое страницы и корневой элемент документа. */--></main></body></html>

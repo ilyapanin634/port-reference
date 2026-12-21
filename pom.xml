@@ -1,27 +1,54 @@
+<!-- Открывает описание проекта Maven и объявляет пространства имён POM и XML Schema. -->
+<!-- Указывает адрес схемы для проверки структуры POM. -->
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <!-- Задаёт версию формата POM. -->
     <modelVersion>4.0.0</modelVersion>
+    <!-- Открывает описание родительского POM с настройками Spring Boot. -->
     <parent>
+        <!-- Указывает группу родительского проекта Spring Boot. -->
         <groupId>org.springframework.boot</groupId>
+        <!-- Выбирает родительский POM для наследования конфигурации и версий зависимостей. -->
         <artifactId>spring-boot-starter-parent</artifactId>
+        <!-- Фиксирует версию родительского Spring Boot. -->
         <version>3.5.8</version>
+        <!-- Отключает поиск родительского POM по относительному пути. -->
         <relativePath/>
+    <!-- Закрывает описание родительского POM. -->
     </parent>
+    <!-- Задаёт пространство имён Maven для проекта. -->
     <groupId>ru.port</groupId>
+    <!-- Задаёт имя артефакта приложения. -->
     <artifactId>port-reference</artifactId>
+    <!-- Указывает версию сборки приложения. -->
     <version>1.0.0</version>
+    <!-- Устанавливает Java 21 для компиляции приложения. -->
     <properties><java.version>21</java.version></properties>
+    <!-- Открывает список зависимостей Maven. -->
     <dependencies>
+        <!-- Подключает Spring MVC и встроенный HTTP-сервер. -->
         <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-web</artifactId></dependency>
+        <!-- Подключает Thymeleaf для обработки HTML-шаблонов. -->
         <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-thymeleaf</artifactId></dependency>
+        <!-- Подключает Spring Security для входа и проверки ролей. -->
         <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-security</artifactId></dependency>
+        <!-- Подключает Spring Data JPA и Hibernate для хранения сущностей. -->
         <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-data-jpa</artifactId></dependency>
+        <!-- Подключает Flyway для применения версионированных миграций базы. -->
         <dependency><groupId>org.flywaydb</groupId><artifactId>flyway-core</artifactId></dependency>
+        <!-- Добавляет поддержку миграций PostgreSQL во время работы приложения. -->
         <dependency><groupId>org.flywaydb</groupId><artifactId>flyway-database-postgresql</artifactId><scope>runtime</scope></dependency>
+        <!-- Добавляет JDBC-драйвер PostgreSQL для подключения к серверной базе. -->
         <dependency><groupId>org.postgresql</groupId><artifactId>postgresql</artifactId><scope>runtime</scope></dependency>
+        <!-- Добавляет JDBC-драйвер H2 для запуска с локальной базой. -->
         <dependency><groupId>com.h2database</groupId><artifactId>h2</artifactId><scope>runtime</scope></dependency>
+    <!-- Закрывает список зависимостей Maven. -->
     </dependencies>
+    <!-- Открывает настройки сборки и список плагинов. -->
     <build><plugins>
+        <!-- Подключает плагин Spring Boot для упаковки исполняемого JAR. -->
         <plugin><groupId>org.springframework.boot</groupId><artifactId>spring-boot-maven-plugin</artifactId></plugin>
+    <!-- Закрывает список плагинов и настройки сборки. -->
     </plugins></build>
+<!-- Закрывает описание проекта Maven. -->
 </project>

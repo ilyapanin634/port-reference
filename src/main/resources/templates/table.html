@@ -1,13 +1,13 @@
-<div class="panel table-wrap" xmlns:th="http://www.thymeleaf.org" th:fragment="calls">
-<table><thead><tr><th>Судно</th><th>Причал</th><th>Плановое прибытие</th><th>Плановый отход</th><th>Статус</th><th th:if="${operator}">Действия</th></tr></thead>
-<tbody><tr th:each="c : ${calls}">
-<td><a th:href="@{/vessels/{id}(id=${c.vessel.id})}" th:text="${c.vessel.name}"></a></td>
-<td th:text="${c.berth.name}"></td>
-<td th:text="${#temporals.format(c.plannedArrival, 'dd.MM.yyyy HH:mm')}"></td>
-<td th:text="${#temporals.format(c.plannedDeparture, 'dd.MM.yyyy HH:mm')}"></td>
-<td><span class="status" th:classappend="${c.status}" th:text="${c.statusLabel}"></span></td>
-<td th:if="${operator}"><div class="row-actions">
-<a th:href="@{/dispatch/call(id=${c.id})}" >Изменить</a>
-<form method="post" th:action="@{/dispatch/call/delete}"><input type="hidden" name="id" th:value="${c.id}"><button class="danger">Удалить</button></form></div></td>
-</tr></tbody></table>
-<p class="empty" th:if="${#lists.isEmpty(calls)}">Судозаходы не найдены.</p></div>
+<!--/* Задаёт контейнер (class=panel table-wrap, объявляет переиспользуемый фрагмент calls). */--><div class="panel table-wrap" xmlns:th="http://www.thymeleaf.org" th:fragment="calls">
+<!--/* Задаёт таблицу; шапку таблицы; строку таблицы; заголовок столбца (текст «Судно»); заголовок столбца (текст «Причал»); заголовок столбца (текст «Плановое прибытие»); заголовок столбца (текст «Плановый отход»); заголовок столбца (текст «Статус»); заголовок столбца (показывает элемент при условии ${operator}, текст «Действия»). */--><table><thead><tr><th>Судно</th><th>Причал</th><th>Плановое прибытие</th><th>Плановый отход</th><th>Статус</th><th th:if="${operator}">Действия</th></tr></thead>
+<!--/* Задаёт тело таблицы; строку таблицы (повторяет элемент для коллекции c : ${calls}). */--><tbody><tr th:each="c : ${calls}">
+<!--/* Задаёт ячейку таблицы; ссылку (строит адрес ссылки @{/vessels/{id}(id=${c.vessel.id})}, подставляет текст ${c.vessel.name}). */--><td><a th:href="@{/vessels/{id}(id=${c.vessel.id})}" th:text="${c.vessel.name}"></a></td>
+<!--/* Задаёт ячейку таблицы (подставляет текст ${c.berth.name}). */--><td th:text="${c.berth.name}"></td>
+<!--/* Задаёт ячейку таблицы (подставляет текст ${#temporals.format(c.plannedArrival, 'dd.MM.yyyy HH:mm')}). */--><td th:text="${#temporals.format(c.plannedArrival, 'dd.MM.yyyy HH:mm')}"></td>
+<!--/* Задаёт ячейку таблицы (подставляет текст ${#temporals.format(c.plannedDeparture, 'dd.MM.yyyy HH:mm')}). */--><td th:text="${#temporals.format(c.plannedDeparture, 'dd.MM.yyyy HH:mm')}"></td>
+<!--/* Задаёт ячейку таблицы; встроенный элемент (class=status, добавляет класс оформления ${c.status}, подставляет текст ${c.statusLabel}). */--><td><span class="status" th:classappend="${c.status}" th:text="${c.statusLabel}"></span></td>
+<!--/* Задаёт ячейку таблицы (показывает элемент при условии ${operator}); контейнер (class=row-actions). */--><td th:if="${operator}"><div class="row-actions">
+<!--/* Задаёт ссылку (строит адрес ссылки @{/dispatch/call(id=${c.id})}, текст «Изменить»). */--><a th:href="@{/dispatch/call(id=${c.id})}" >Изменить</a>
+<!--/* Задаёт форму (method=post, строит адрес отправки формы @{/dispatch/call/delete}); поле ввода (type=hidden, name=id, подставляет значение поля ${c.id}); кнопку (class=danger, текст «Удалить»). */--><form method="post" th:action="@{/dispatch/call/delete}"><input type="hidden" name="id" th:value="${c.id}"><button class="danger">Удалить</button></form></div></td>
+<!--/* Закрывает строку таблицы и тело таблицы и таблицу. */--></tr></tbody></table>
+<!--/* Задаёт абзац (class=empty, показывает элемент при условии ${#lists.isEmpty(calls)}, текст «Судозаходы не найдены.»). */--><p class="empty" th:if="${#lists.isEmpty(calls)}">Судозаходы не найдены.</p></div>

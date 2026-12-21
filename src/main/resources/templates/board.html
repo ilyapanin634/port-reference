@@ -1,17 +1,18 @@
+<!-- Объявляет HTML5 для стандартного режима отображения браузером. -->
 <!doctype html>
-<html lang="ru" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{layout :: head('Табло судозаходов')}"></head>
-<body>
-<header th:replace="~{layout :: nav}"></header>
-<main><div th:replace="~{layout :: feedback}"></div>
-<div class="heading"><h1>Табло судозаходов</h1><a th:href="@{/dispatch/call}" class="button" th:if="${operator}">Добавить судозаход</a></div>
-<form class="panel filters" method="get" th:action="@{/}">
-<label>Судно<input name="q" type="search" placeholder="Название или код" th:value="${filters['q']}"></label>
-<label>Прибытие с<input name="from" type="date" th:value="${filters['from']}"></label><label>Прибытие по<input name="to" type="date" th:value="${filters['to']}"></label>
-<label>Причал<select name="berth"><option value="">Все</option><option th:each="b : ${berths}" th:value="${b.id}" th:text="${b.name}" th:selected="${filters['berth'] == b.id.toString()}"></option></select></label>
-<label>Статус<select name="status"><option value="">Все</option><option value="EXPECTED" th:selected="${filters['status'] == 'EXPECTED'}">Ожидается</option><option value="ARRIVED" th:selected="${filters['status'] == 'ARRIVED'}">Прибыло</option><option value="MOORED" th:selected="${filters['status'] == 'MOORED'}">У причала</option><option value="DEPARTED" th:selected="${filters['status'] == 'DEPARTED'}">Ушло</option></select></label>
-<label>Сортировка<select name="sort"><option value="arrival" th:selected="${filters['sort'] == 'arrival'}">Сначала ранние прибытия</option><option value="latest" th:selected="${filters['sort'] == 'latest'}">Сначала поздние прибытия</option><option value="departure" th:selected="${filters['sort'] == 'departure'}">По времени отхода</option><option value="vessel" th:selected="${filters['sort'] == 'vessel'}">По названию судна</option></select></label>
-<div class="row-actions"><button>Применить</button><a th:href="@{/}" >Сбросить</a></div>
-</form>
-<div th:replace="~{table :: calls}"></div>
-</main></body></html>
+<!--/* Задаёт корневой элемент документа (lang=ru). */--><html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<!--/* Задаёт метаданные страницы (вставляет фрагмент вместо элемента ~{layout :: head('Табло судозаходов')}). */--><head th:replace="~{layout :: head('Табло судозаходов')}"></head>
+<!--/* Задаёт содержимое страницы. */--><body>
+<!--/* Задаёт верхнюю панель (вставляет фрагмент вместо элемента ~{layout :: nav}). */--><header th:replace="~{layout :: nav}"></header>
+<!--/* Задаёт основную область страницы; контейнер (вставляет фрагмент вместо элемента ~{layout :: feedback}). */--><main><div th:replace="~{layout :: feedback}"></div>
+<!--/* Задаёт контейнер (class=heading); главный заголовок (текст «Табло судозаходов»); ссылку (строит адрес ссылки @{/dispatch/call}, class=button, показывает элемент при условии ${operator}, текст «Добавить судозаход»). */--><div class="heading"><h1>Табло судозаходов</h1><a th:href="@{/dispatch/call}" class="button" th:if="${operator}">Добавить судозаход</a></div>
+<!--/* Задаёт форму (class=panel filters, method=get, строит адрес отправки формы @{/}). */--><form class="panel filters" method="get" th:action="@{/}">
+<!--/* Задаёт подпись поля (текст «Судно»); поле ввода (name=q, type=search, подставляет значение поля ${filters['q']}). */--><label>Судно<input name="q" type="search" placeholder="Название или код" th:value="${filters['q']}"></label>
+<!--/* Задаёт подпись поля (текст «Прибытие с»); поле ввода (name=from, type=date, подставляет значение поля ${filters['from']}); подпись поля (текст «Прибытие по»); поле ввода (name=to, type=date, подставляет значение поля ${filters['to']}). */--><label>Прибытие с<input name="from" type="date" th:value="${filters['from']}"></label><label>Прибытие по<input name="to" type="date" th:value="${filters['to']}"></label>
+<!--/* Задаёт подпись поля (текст «Причал»); список выбора (name=berth); вариант выбора (текст «Все»); вариант выбора (повторяет элемент для коллекции b : ${berths}, подставляет значение поля ${b.id}, подставляет текст ${b.name}, выбирает пункт при выполнении условия ${filters['berth'] == b.id.toString()}). */--><label>Причал<select name="berth"><option value="">Все</option><option th:each="b : ${berths}" th:value="${b.id}" th:text="${b.name}" th:selected="${filters['berth'] == b.id.toString()}"></option></select></label>
+<!--/* Задаёт подпись поля (текст «Статус»); список выбора (name=status); вариант выбора (текст «Все»); вариант выбора (выбирает пункт при выполнении условия ${filters['status'] == 'EXPECTED'}, текст «Ожидается»); вариант выбора (выбирает пункт при выполнении условия ${filters['status'] == 'ARRIVED'}, текст «Прибыло»); вариант выбора (выбирает пункт при выполнении условия ${filters['status'] == 'MOORED'}, текст «У причала»); вариант выбора (выбирает пункт при выполнении условия ${filters['status'] == 'DEPARTED'}, текст «Ушло»). */--><label>Статус<select name="status"><option value="">Все</option><option value="EXPECTED" th:selected="${filters['status'] == 'EXPECTED'}">Ожидается</option><option value="ARRIVED" th:selected="${filters['status'] == 'ARRIVED'}">Прибыло</option><option value="MOORED" th:selected="${filters['status'] == 'MOORED'}">У причала</option><option value="DEPARTED" th:selected="${filters['status'] == 'DEPARTED'}">Ушло</option></select></label>
+<!--/* Задаёт подпись поля (текст «Сортировка»); список выбора (name=sort); вариант выбора (выбирает пункт при выполнении условия ${filters['sort'] == 'arrival'}, текст «Сначала ранние прибытия»); вариант выбора (выбирает пункт при выполнении условия ${filters['sort'] == 'latest'}, текст «Сначала поздние прибытия»); вариант выбора (выбирает пункт при выполнении условия ${filters['sort'] == 'departure'}, текст «По времени отхода»); вариант выбора (выбирает пункт при выполнении условия ${filters['sort'] == 'vessel'}, текст «По названию судна»). */--><label>Сортировка<select name="sort"><option value="arrival" th:selected="${filters['sort'] == 'arrival'}">Сначала ранние прибытия</option><option value="latest" th:selected="${filters['sort'] == 'latest'}">Сначала поздние прибытия</option><option value="departure" th:selected="${filters['sort'] == 'departure'}">По времени отхода</option><option value="vessel" th:selected="${filters['sort'] == 'vessel'}">По названию судна</option></select></label>
+<!--/* Задаёт контейнер (class=row-actions); кнопку (текст «Применить»); ссылку (строит адрес ссылки @{/}, текст «Сбросить»). */--><div class="row-actions"><button>Применить</button><a th:href="@{/}" >Сбросить</a></div>
+<!--/* Закрывает форму. */--></form>
+<!--/* Задаёт контейнер (вставляет фрагмент вместо элемента ~{table :: calls}). */--><div th:replace="~{table :: calls}"></div>
+<!--/* Закрывает основную область страницы и содержимое страницы и корневой элемент документа. */--></main></body></html>

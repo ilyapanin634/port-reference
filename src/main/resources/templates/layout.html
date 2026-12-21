@@ -1,28 +1,29 @@
+<!-- Объявляет HTML5 для стандартного режима отображения браузером. -->
 <!doctype html>
-<html lang="ru" xmlns:th="http://www.thymeleaf.org">
-<head th:fragment="head(title)">
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title th:text="${title + ' | Морской порт'}">Морской порт</title>
-    <link rel="stylesheet" th:href="@{/style.css}">
-</head>
-<body>
-<header th:fragment="nav">
-    <div class="nav">
-        <a class="brand" th:href="@{/}">Морской порт</a>
-        <nav th:if="${signedIn}" aria-label="Главное меню">
-            <a th:href="@{/}" >Табло</a>
-            <a th:href="@{/vessels}" >Суда</a>
-            <a th:href="@{/berths}" >Причалы</a>
-            <a th:href="@{/statistics}" >Статистика</a>
-            <a th:href="@{/about}" >Об авторе</a>
-            <a th:href="@{/admin/users}" th:if="${administrator}">Пользователи</a>
-        </nav>
-        <form th:if="${signedIn}" method="post" th:action="@{/logout}"><button class="outline">Выйти</button></form>
-    </div>
-</header>
-<div th:fragment="feedback">
-    <p class="feedback" role="status" th:if="${notice}" th:text="${notice}"></p>
-    <p class="feedback error" role="alert" th:if="${message}" th:text="${message}"></p>
-</div>
-</body></html>
+<!--/* Задаёт корневой элемент документа (lang=ru). */--><html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<!--/* Задаёт метаданные страницы (объявляет переиспользуемый фрагмент head(title)). */--><head th:fragment="head(title)">
+    <!--/* Задаёт метаданные (charset=utf-8). */--><meta charset="utf-8">
+    <!--/* Задаёт метаданные (name=viewport, content=width=device-width, initial-scale=1). */--><meta name="viewport" content="width=device-width, initial-scale=1">
+    <!--/* Задаёт заголовок вкладки (подставляет текст ${title + ' | Морской порт'}, текст «Морской порт»). */--><title th:text="${title + ' | Морской порт'}">Морской порт</title>
+    <!--/* Задаёт ссылку на ресурс (строит адрес ссылки @{/style.css}). */--><link rel="stylesheet" th:href="@{/style.css}">
+<!--/* Закрывает метаданные страницы. */--></head>
+<!--/* Задаёт содержимое страницы. */--><body>
+<!--/* Задаёт верхнюю панель (объявляет переиспользуемый фрагмент nav). */--><header th:fragment="nav">
+    <!--/* Задаёт контейнер (class=nav). */--><div class="nav">
+        <!--/* Задаёт ссылку (class=brand, строит адрес ссылки @{/}, текст «Морской порт»). */--><a class="brand" th:href="@{/}">Морской порт</a>
+        <!--/* Задаёт меню навигации (показывает элемент при условии ${signedIn}). */--><nav th:if="${signedIn}" aria-label="Главное меню">
+            <!--/* Задаёт ссылку (строит адрес ссылки @{/}, текст «Табло»). */--><a th:href="@{/}" >Табло</a>
+            <!--/* Задаёт ссылку (строит адрес ссылки @{/vessels}, текст «Суда»). */--><a th:href="@{/vessels}" >Суда</a>
+            <!--/* Задаёт ссылку (строит адрес ссылки @{/berths}, текст «Причалы»). */--><a th:href="@{/berths}" >Причалы</a>
+            <!--/* Задаёт ссылку (строит адрес ссылки @{/statistics}, текст «Статистика»). */--><a th:href="@{/statistics}" >Статистика</a>
+            <!--/* Задаёт ссылку (строит адрес ссылки @{/about}, текст «Об авторе»). */--><a th:href="@{/about}" >Об авторе</a>
+            <!--/* Задаёт ссылку (строит адрес ссылки @{/admin/users}, показывает элемент при условии ${administrator}, текст «Пользователи»). */--><a th:href="@{/admin/users}" th:if="${administrator}">Пользователи</a>
+        <!--/* Закрывает меню навигации. */--></nav>
+        <!--/* Задаёт форму (показывает элемент при условии ${signedIn}, method=post, строит адрес отправки формы @{/logout}); кнопку (class=outline, текст «Выйти»). */--><form th:if="${signedIn}" method="post" th:action="@{/logout}"><button class="outline">Выйти</button></form>
+    <!--/* Закрывает контейнер. */--></div>
+<!--/* Закрывает верхнюю панель. */--></header>
+<!--/* Задаёт контейнер (объявляет переиспользуемый фрагмент feedback). */--><div th:fragment="feedback">
+    <!--/* Задаёт абзац (class=feedback, показывает элемент при условии ${notice}, подставляет текст ${notice}). */--><p class="feedback" role="status" th:if="${notice}" th:text="${notice}"></p>
+    <!--/* Задаёт абзац (class=feedback error, показывает элемент при условии ${message}, подставляет текст ${message}). */--><p class="feedback error" role="alert" th:if="${message}" th:text="${message}"></p>
+<!--/* Закрывает контейнер. */--></div>
+<!--/* Закрывает содержимое страницы и корневой элемент документа. */--></body></html>

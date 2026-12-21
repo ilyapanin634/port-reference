@@ -1,14 +1,15 @@
+<!-- Объявляет HTML5 для стандартного режима отображения браузером. -->
 <!doctype html>
-<html lang="ru" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{layout :: head('Статистика')}"></head>
-<body>
-<header th:replace="~{layout :: nav}"></header>
-<main><div th:replace="~{layout :: feedback}"></div>
-<h1>Статистика порта</h1>
-<form class="panel filters" method="get" th:action="@{/statistics}">
-<label>Прибытие с<input name="from" type="date" th:value="${filters['from']}"></label><label>Прибытие по<input name="to" type="date" th:value="${filters['to']}"></label>
-<div class="row-actions"><button>Применить</button><a th:href="@{/statistics}" >Сбросить</a></div></form>
-<dl class="metrics">
-<div class="panel"><dt>Пользователи всего</dt><dd th:text="${totalUsers}"></dd></div><div class="panel"><dt>Судозаходы за период</dt><dd th:text="${totalCalls}"></dd></div><div class="panel"><dt>Среднее ожидание причала</dt><dd th:text="${averageWait}"></dd></div>
-</dl>
-</main></body></html>
+<!--/* Задаёт корневой элемент документа (lang=ru). */--><html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<!--/* Задаёт метаданные страницы (вставляет фрагмент вместо элемента ~{layout :: head('Статистика')}). */--><head th:replace="~{layout :: head('Статистика')}"></head>
+<!--/* Задаёт содержимое страницы. */--><body>
+<!--/* Задаёт верхнюю панель (вставляет фрагмент вместо элемента ~{layout :: nav}). */--><header th:replace="~{layout :: nav}"></header>
+<!--/* Задаёт основную область страницы; контейнер (вставляет фрагмент вместо элемента ~{layout :: feedback}). */--><main><div th:replace="~{layout :: feedback}"></div>
+<!--/* Задаёт главный заголовок (текст «Статистика порта»). */--><h1>Статистика порта</h1>
+<!--/* Задаёт форму (class=panel filters, method=get, строит адрес отправки формы @{/statistics}). */--><form class="panel filters" method="get" th:action="@{/statistics}">
+<!--/* Задаёт подпись поля (текст «Прибытие с»); поле ввода (name=from, type=date, подставляет значение поля ${filters['from']}); подпись поля (текст «Прибытие по»); поле ввода (name=to, type=date, подставляет значение поля ${filters['to']}). */--><label>Прибытие с<input name="from" type="date" th:value="${filters['from']}"></label><label>Прибытие по<input name="to" type="date" th:value="${filters['to']}"></label>
+<!--/* Задаёт контейнер (class=row-actions); кнопку (текст «Применить»); ссылку (строит адрес ссылки @{/statistics}, текст «Сбросить»). */--><div class="row-actions"><button>Применить</button><a th:href="@{/statistics}" >Сбросить</a></div></form>
+<!--/* Задаёт список характеристик (class=metrics). */--><dl class="metrics">
+<!--/* Задаёт контейнер (class=panel); название характеристики (текст «Пользователи всего»); значение характеристики (подставляет текст ${totalUsers}); контейнер (class=panel); название характеристики (текст «Судозаходы за период»); значение характеристики (подставляет текст ${totalCalls}); контейнер (class=panel); название характеристики (текст «Среднее ожидание причала»); значение характеристики (подставляет текст ${averageWait}). */--><div class="panel"><dt>Пользователи всего</dt><dd th:text="${totalUsers}"></dd></div><div class="panel"><dt>Судозаходы за период</dt><dd th:text="${totalCalls}"></dd></div><div class="panel"><dt>Среднее ожидание причала</dt><dd th:text="${averageWait}"></dd></div>
+<!--/* Закрывает список характеристик. */--></dl>
+<!--/* Закрывает основную область страницы и содержимое страницы и корневой элемент документа. */--></main></body></html>

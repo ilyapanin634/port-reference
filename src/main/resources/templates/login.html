@@ -1,16 +1,17 @@
+<!-- Объявляет HTML5 для стандартного режима отображения браузером. -->
 <!doctype html>
-<html lang="ru" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{layout :: head('Вход')}"></head>
-<body>
-<header th:replace="~{layout :: nav}"></header>
-<main><div th:replace="~{layout :: feedback}"></div>
-<section class="auth panel">
-<h1>Вход в систему порта</h1>
-<p class="feedback error" role="alert" th:if="${param.error}">Проверьте логин и пароль.</p>
-<p class="feedback" role="status" th:if="${param.registered}">Регистрация завершена. Войдите в систему.</p>
-<p class="feedback" role="status" th:if="${param.roleChanged}">Роль изменилась. Войдите снова.</p>
-<p class="feedback" role="status" th:if="${param.logout}">Вы вышли из системы.</p>
-<form method="post" th:action="@{/login}"><label>Логин<input name="username" required autocomplete="username"></label><label>Пароль<input name="password" type="password" required autocomplete="current-password"></label><button>Войти</button></form>
-<a th:href="@{/register}" >Зарегистрироваться</a>
-</section>
-</main></body></html>
+<!--/* Задаёт корневой элемент документа (lang=ru). */--><html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<!--/* Задаёт метаданные страницы (вставляет фрагмент вместо элемента ~{layout :: head('Вход')}). */--><head th:replace="~{layout :: head('Вход')}"></head>
+<!--/* Задаёт содержимое страницы. */--><body>
+<!--/* Задаёт верхнюю панель (вставляет фрагмент вместо элемента ~{layout :: nav}). */--><header th:replace="~{layout :: nav}"></header>
+<!--/* Задаёт основную область страницы; контейнер (вставляет фрагмент вместо элемента ~{layout :: feedback}). */--><main><div th:replace="~{layout :: feedback}"></div>
+<!--/* Задаёт раздел страницы (class=auth panel). */--><section class="auth panel">
+<!--/* Задаёт главный заголовок (текст «Вход в систему порта»). */--><h1>Вход в систему порта</h1>
+<!--/* Задаёт абзац (class=feedback error, показывает элемент при условии ${param.error}, текст «Проверьте логин и пароль.»). */--><p class="feedback error" role="alert" th:if="${param.error}">Проверьте логин и пароль.</p>
+<!--/* Задаёт абзац (class=feedback, показывает элемент при условии ${param.registered}, текст «Регистрация завершена. Войдите в систему.»). */--><p class="feedback" role="status" th:if="${param.registered}">Регистрация завершена. Войдите в систему.</p>
+<!--/* Задаёт абзац (class=feedback, показывает элемент при условии ${param.roleChanged}, текст «Роль изменилась. Войдите снова.»). */--><p class="feedback" role="status" th:if="${param.roleChanged}">Роль изменилась. Войдите снова.</p>
+<!--/* Задаёт абзац (class=feedback, показывает элемент при условии ${param.logout}, текст «Вы вышли из системы.»). */--><p class="feedback" role="status" th:if="${param.logout}">Вы вышли из системы.</p>
+<!--/* Задаёт форму (method=post, строит адрес отправки формы @{/login}); подпись поля (текст «Логин»); поле ввода (name=username, требует заполнения); подпись поля (текст «Пароль»); поле ввода (name=password, type=password, требует заполнения); кнопку (текст «Войти»). */--><form method="post" th:action="@{/login}"><label>Логин<input name="username" required autocomplete="username"></label><label>Пароль<input name="password" type="password" required autocomplete="current-password"></label><button>Войти</button></form>
+<!--/* Задаёт ссылку (строит адрес ссылки @{/register}, текст «Зарегистрироваться»). */--><a th:href="@{/register}" >Зарегистрироваться</a>
+<!--/* Закрывает раздел страницы. */--></section>
+<!--/* Закрывает основную область страницы и содержимое страницы и корневой элемент документа. */--></main></body></html>

@@ -1,10 +1,11 @@
+<!-- Объявляет HTML5 для стандартного режима отображения браузером. -->
 <!doctype html>
-<html lang="ru" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{layout :: head('Карточка судна')}"></head>
-<body>
-<header th:replace="~{layout :: nav}"></header>
-<main><div th:replace="~{layout :: feedback}"></div>
-<h1 th:text="${vessel.name}"></h1>
-<dl class="panel details"><dt>Код</dt><dd th:text="${vessel.code}"></dd><dt>Тип</dt><dd th:text="${vessel.kind}"></dd><dt>Флаг</dt><dd th:text="${vessel.flag}"></dd></dl>
-<h2>История судозаходов</h2><div th:replace="~{table :: calls}"></div>
-</main></body></html>
+<!--/* Задаёт корневой элемент документа (lang=ru). */--><html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<!--/* Задаёт метаданные страницы (вставляет фрагмент вместо элемента ~{layout :: head('Карточка судна')}). */--><head th:replace="~{layout :: head('Карточка судна')}"></head>
+<!--/* Задаёт содержимое страницы. */--><body>
+<!--/* Задаёт верхнюю панель (вставляет фрагмент вместо элемента ~{layout :: nav}). */--><header th:replace="~{layout :: nav}"></header>
+<!--/* Задаёт основную область страницы; контейнер (вставляет фрагмент вместо элемента ~{layout :: feedback}). */--><main><div th:replace="~{layout :: feedback}"></div>
+<!--/* Задаёт главный заголовок (подставляет текст ${vessel.name}). */--><h1 th:text="${vessel.name}"></h1>
+<!--/* Задаёт список характеристик (class=panel details); название характеристики (текст «Код»); значение характеристики (подставляет текст ${vessel.code}); название характеристики (текст «Тип»); значение характеристики (подставляет текст ${vessel.kind}); название характеристики (текст «Флаг»); значение характеристики (подставляет текст ${vessel.flag}). */--><dl class="panel details"><dt>Код</dt><dd th:text="${vessel.code}"></dd><dt>Тип</dt><dd th:text="${vessel.kind}"></dd><dt>Флаг</dt><dd th:text="${vessel.flag}"></dd></dl>
+<!--/* Задаёт заголовок раздела (текст «История судозаходов»); контейнер (вставляет фрагмент вместо элемента ~{table :: calls}). */--><h2>История судозаходов</h2><div th:replace="~{table :: calls}"></div>
+<!--/* Закрывает основную область страницы и содержимое страницы и корневой элемент документа. */--></main></body></html>

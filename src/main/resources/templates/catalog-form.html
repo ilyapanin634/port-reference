@@ -1,17 +1,18 @@
+<!-- Объявляет HTML5 для стандартного режима отображения браузером. -->
 <!doctype html>
-<html lang="ru" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{layout :: head('Справочник')}"></head>
-<body>
-<header th:replace="~{layout :: nav}"></header>
-<main><div th:replace="~{layout :: feedback}"></div>
-<section th:with="vessel=${directory == 'vessel'}">
-<h1 th:text="${vessel ? 'Карточка судна' : 'Карточка причала'}"></h1>
-<form class="panel editor" method="post" th:action="@{/dispatch/{directory}(directory=${directory})}">
-<input type="hidden" name="id" th:value="${id}">
-<label><span th:text="${vessel ? 'Название' : 'Номер'}"></span><input name="name" required th:value="${fields[0]}"></label>
-<label><span th:text="${vessel ? 'Код судна' : 'Терминал'}"></span><input name="second" required th:value="${fields[1]}"></label>
-<label><span th:text="${vessel ? 'Тип судна' : 'Назначение'}"></span><input name="third" required th:value="${fields[2]}"></label>
-<label th:if="${vessel}">Флаг<input name="fourth" required th:value="${fields[3]}"></label>
-<div class="row-actions"><button>Сохранить</button><a th:href="@{/{directory}(directory=${directory + 's'})}">Отмена</a></div>
-</form></section>
-</main></body></html>
+<!--/* Задаёт корневой элемент документа (lang=ru). */--><html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<!--/* Задаёт метаданные страницы (вставляет фрагмент вместо элемента ~{layout :: head('Справочник')}). */--><head th:replace="~{layout :: head('Справочник')}"></head>
+<!--/* Задаёт содержимое страницы. */--><body>
+<!--/* Задаёт верхнюю панель (вставляет фрагмент вместо элемента ~{layout :: nav}). */--><header th:replace="~{layout :: nav}"></header>
+<!--/* Задаёт основную область страницы; контейнер (вставляет фрагмент вместо элемента ~{layout :: feedback}). */--><main><div th:replace="~{layout :: feedback}"></div>
+<!--/* Задаёт раздел страницы (объявляет локальные переменные vessel=${directory == 'vessel'}). */--><section th:with="vessel=${directory == 'vessel'}">
+<!--/* Задаёт главный заголовок (подставляет текст ${vessel ? 'Карточка судна' : 'Карточка причала'}). */--><h1 th:text="${vessel ? 'Карточка судна' : 'Карточка причала'}"></h1>
+<!--/* Задаёт форму (class=panel editor, method=post, строит адрес отправки формы @{/dispatch/{directory}(directory=${directory})}). */--><form class="panel editor" method="post" th:action="@{/dispatch/{directory}(directory=${directory})}">
+<!--/* Задаёт поле ввода (type=hidden, name=id, подставляет значение поля ${id}). */--><input type="hidden" name="id" th:value="${id}">
+<!--/* Задаёт подпись поля; встроенный элемент (подставляет текст ${vessel ? 'Название' : 'Номер'}); поле ввода (name=name, подставляет значение поля ${fields[0]}, требует заполнения). */--><label><span th:text="${vessel ? 'Название' : 'Номер'}"></span><input name="name" required th:value="${fields[0]}"></label>
+<!--/* Задаёт подпись поля; встроенный элемент (подставляет текст ${vessel ? 'Код судна' : 'Терминал'}); поле ввода (name=second, подставляет значение поля ${fields[1]}, требует заполнения). */--><label><span th:text="${vessel ? 'Код судна' : 'Терминал'}"></span><input name="second" required th:value="${fields[1]}"></label>
+<!--/* Задаёт подпись поля; встроенный элемент (подставляет текст ${vessel ? 'Тип судна' : 'Назначение'}); поле ввода (name=third, подставляет значение поля ${fields[2]}, требует заполнения). */--><label><span th:text="${vessel ? 'Тип судна' : 'Назначение'}"></span><input name="third" required th:value="${fields[2]}"></label>
+<!--/* Задаёт подпись поля (показывает элемент при условии ${vessel}, текст «Флаг»); поле ввода (name=fourth, подставляет значение поля ${fields[3]}, требует заполнения). */--><label th:if="${vessel}">Флаг<input name="fourth" required th:value="${fields[3]}"></label>
+<!--/* Задаёт контейнер (class=row-actions); кнопку (текст «Сохранить»); ссылку (строит адрес ссылки @{/{directory}(directory=${directory + 's'})}, текст «Отмена»). */--><div class="row-actions"><button>Сохранить</button><a th:href="@{/{directory}(directory=${directory + 's'})}">Отмена</a></div>
+<!--/* Закрывает форму и раздел страницы. */--></form></section>
+<!--/* Закрывает основную область страницы и содержимое страницы и корневой элемент документа. */--></main></body></html>
